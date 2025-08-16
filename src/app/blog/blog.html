@@ -1,0 +1,38 @@
+<h2>Blog</h2>
+
+<!-- create form (only shows when logged in) -->
+<div *ngIf="me; else mustLogin" style="margin: 12px 0;">
+  <form (ngSubmit)="submit()" style="display:flex; gap:8px;">
+    <input [(ngModel)]="content" name="content" placeholder="Write something..."
+           required maxlength="1000"
+           style="flex:1; padding:8px; border:1px solid #ddd; border-radius:6px;">
+    <button type="submit" [disabled]="busy"
+            style="padding:8px 12px; border:none; background:#0b5ed7; color:#fff; border-radius:6px; cursor:pointer;">
+      Post
+    </button>
+  </form>
+  <div *ngIf="error" style="color:#b00020; margin-top:6px;">{{error}}</div>
+</div>
+<ng-template #mustLogin>
+  <p><i>Log in to create a post.</i></p>
+</ng-template>
+
+<hr/>
+
+<!-- list -->
+<div *ngIf="posts.length; else noPosts" style="display:flex; flex-direction:column; gap:12px;">
+  <div *ngFor="let p of posts" style="border:1px solid #eee; border-radius:8px; padding:10px;">
+    <div style="font-size:14px; color:#666;">
+      {{p.author_name}} • {{p.created_at | date:'short'}}
+    </div>
+    <div style="margin-top:6px; white-space:pre-wrap;">{{p.content}}</div>
+    <div *ngIf="isAdmin()" style="margin-top:8px;">
+      <button (click)="remove(p)" style="border:none; background:#e74c3c; color:#fff; padding:6px 10px; border-radius:6px;">
+        Delete
+      </button>
+    </div>
+  </div>
+</div>
+<ng-template #noPosts>
+  <p>No posts yet.</p>
+</ng-template>
